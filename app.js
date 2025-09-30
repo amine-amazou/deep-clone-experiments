@@ -39,15 +39,6 @@ function clone(object) {
     return object;
 }
 
-let obj = { x: 1 };
-
-let clonedObject = clone(obj);
-
-clonedObject.x = 2
-
-console.log(clonedObject.x !== obj.x);
-
-
 class User {
     constructor() {
         this.name = 'amine';
@@ -58,5 +49,10 @@ class User {
     }
 }
 
+let obj = { user: new User() };
 
-console.log(clone(new User()));
+let clonedObject = clone(obj);
+
+clonedObject.user.name = 'John';
+
+console.log(clonedObject.user.name !== obj.user.name);
