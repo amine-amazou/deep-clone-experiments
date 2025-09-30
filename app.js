@@ -1,18 +1,45 @@
-let obj = { x: 1 };
-
 function isObject(value) {
     return value !== null && typeof value == 'object' && value instanceof Object && typeof value !== 'function';
 }
 
+function isPlainObject(object) {
+    return Object.prototype.toString.call(object) == '[object Object]' && Object.getPrototypeOf(object) == Object.prototype;
+}
+
+function isNativeConstructor(object) {
+    const ctor = object?.constructor;
+    return typeof ctor == 'function' && /\[native code\]/.test(ctor.toString());
+}
+
 function clone(object) {
     if(isObject(object)) {
+        if(!isNativeConstructor(object)) {
+            return Object.assign(new object.constructor(), object.prototype);
+        }
         if(structuredClone !== null) {
-            return structuredClone(object);
+            let cloned;
+            try {
+                cloned = structuredClone(object);
+            } catch {
+                if(isPlainObject(object)) {
+                    cloned = {};
+                    Object.keys(object).forEach(key => {
+                        cloned[key] = clone(object[key])
+                    })
+                } else {
+                    cloned = new object.constructor();
+                    Object.assign(cloned, object.prototype);
+                }
+            }
+            return cloned;
+            
         } 
         return object;
     }
     return object;
 }
+
+let obj = { x: 1 };
 
 let clonedObject = clone(obj);
 
@@ -20,4 +47,16 @@ clonedObject.x = 2
 
 console.log(clonedObject.x !== obj.x);
 
-clone({ node: document.createElement('div') });
+
+class User {
+    constructor() {
+        this.name = 'amine';
+    }
+
+    hello() {
+        return 'hello'
+    }
+}
+
+
+console.log(clone(new User()));
