@@ -56,3 +56,13 @@ let clonedObject = clone(obj);
 clonedObject.user.name = 'John';
 
 console.log(clonedObject.user.name !== obj.user.name);
+
+let set = new Set();
+
+set.add(1);
+
+let clonedSet = clone(set);
+
+clonedSet.add(2);
+
+console.log(clonedSet, set);
