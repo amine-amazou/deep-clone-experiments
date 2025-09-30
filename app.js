@@ -11,7 +11,7 @@ function clone(object) {
         } 
         return object;
     }
-    console.error('the value you are trying to clone is not an object');
+    return object;
 }
 
 let clonedObject = clone(obj);
@@ -20,4 +20,4 @@ clonedObject.x = 2
 
 console.log(clonedObject.x !== obj.x);
 
-clone(new Set());
+clone({ node: document.createElement('div') });
