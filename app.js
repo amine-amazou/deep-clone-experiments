@@ -1,11 +1,23 @@
 let obj = { x: 1 };
 
-let clonedObj = structuredClone(obj);
+function isObject(value) {
+    return value !== null && typeof value == 'object' && value instanceof Object && typeof value !== 'function';
+}
 
-let clonedObj2 = [obj].map(x => x)[0];
+function clone(object) {
+    if(isObject(object)) {
+        if(structuredClone !== null) {
+            return structuredClone(object);
+        } 
+        return object;
+    }
+    console.error('the value you are trying to clone is not an object');
+}
 
-clonedObj.x = 2;
+let clonedObject = clone(obj);
 
-clonedObj2.x = 2;
+clonedObject.x = 2
 
-console.log(obj.x, clonedObj.x, clonedObj2.x);
+console.log(clonedObject.x !== obj.x);
+
+clone(new Set());
