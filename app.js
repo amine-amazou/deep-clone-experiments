@@ -11,8 +11,15 @@ function isNativeConstructor(object) {
     return typeof ctor == 'function' && /\[native code\]/.test(ctor.toString());
 }
 
+function isWeakMap(object) {
+    return Object.prototype.toString.call(object) === '[object WeakMap]' || object instanceof WeakMap;
+}
+
 function clone(object) {
     if(isObject(object)) {
+        if(isWeakMap(object)) {
+            return object
+        }
         if(!isNativeConstructor(object)) {
             return Object.assign(new object.constructor(), object.prototype);
         }
