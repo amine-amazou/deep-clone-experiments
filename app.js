@@ -32,7 +32,6 @@ function clone(object) {
                 }
             }
             return cloned;
-            
         } 
         return object;
     }
@@ -66,3 +65,15 @@ let clonedSet = clone(set);
 clonedSet.add(2);
 
 console.log(clonedSet, set);
+
+let weakMap = new WeakMap();
+
+weakMap.set({ x: 1 }, "x");
+
+let clonedWeakMap = clone(weakMap);
+
+clonedWeakMap.set({ x: 2 }, "y");
+
+console.log(clonedWeakMap, weakMap);
+
+console.log(isObject(new WeakMap()))
