@@ -84,3 +84,13 @@ clonedWeakMap.set({ x: 2 }, "y");
 console.log(clonedWeakMap, weakMap);
 
 console.log(isObject(new WeakMap()))
+
+let symbol = Symbol('x');
+
+let objectWithSymbol = {
+    [symbol]: 123
+}
+
+let clonedObjectWithSymbol = clone(objectWithSymbol);
+
+console.log(clonedObjectWithSymbol, objectWithSymbol);
